@@ -36,7 +36,7 @@ const innerW=W-2*T,innerH=H-2*T,innerLeft=-W/2+T,innerRight=W/2-T,innerBottom=T,
 const shelfPositions=components.shelf.map((item,i)=>({item,y:item.positionCm!==undefined?item.positionCm*10:T+(innerH/(components.shelf.length+1))*(i+1)+(item.offset||0)*10}));
 const dividerPositions=components.divider.map((item,i)=>({item,x:item.positionCm!==undefined?item.positionCm*10:-W/2+T+(innerW/(components.divider.length+1))*(i+1)+(item.offset||0)*10}));
 components.shelf.forEach((item,i)=>{let shelfW=Math.max(T,Math.min(innerW,(item.widthCm||innerW/10)*10)),centerX=0;const shelfD=Math.max(T,Math.min(D-T,(item.depthCm||(D-T)/10)*10)),y=shelfPositions[i].y;
-if(item.spanMode==='to-divider'){const target=dividerPositions.find(v=>v.item.id===item.targetId)||dividerPositions.reduce((best,v)=>!best||Math.abs(v.x)<Math.abs(best.x)?v:best,null);if(target){if(target.x>=0){shelfW=Math.max(T,target.x-T/2-innerLeft);centerX=(innerLeft+target.x-T/2)/2;}else{shelfW=Math.max(T,innerRight-(target.x+T/2));centerX=(target.x+T/2+innerRight)/2;}}}
+if(item.spanMode==='to-divider'){const target=dividerPositions.find(v=>v.item.id===item.targetId)||dividerPositions.reduce((best,v)=>!best||Math.abs(v.x)<Math.abs(best.x)?v:best,null);if(target){const side=item.spanSide||(target.x>=0?'left':'right');if(side==='left'){shelfW=Math.max(T,target.x-T/2-innerLeft);centerX=(innerLeft+target.x-T/2)/2;}else{shelfW=Math.max(T,innerRight-(target.x+T/2));centerX=(target.x+T/2+innerRight)/2;}}}
 addPart('Repisa '+(i+1),shelfW,T,shelfD,centerX,y,0,inside);parts[parts.length-1].componentId=item.id;parts[parts.length-1].componentType='shelf';});
 components.divider.forEach((item,i)=>{let divH=Math.max(T,Math.min(innerH,(item.heightCm||innerH/10)*10)),centerY=T+divH/2;const divD=Math.max(T,Math.min(D-T,(item.depthCm||(D-T)/10)*10)),x=dividerPositions[i].x;
 if(item.spanMode==='to-shelf'){const target=shelfPositions.find(v=>v.item.id===item.targetId)||shelfPositions.reduce((best,v)=>!best||Math.abs(v.y-H/2)<Math.abs(best.y-H/2)?v:best,null);if(target){if(target.y>=H/2){divH=Math.max(T,target.y-T/2-innerBottom);centerY=(innerBottom+target.y-T/2)/2;}else{divH=Math.max(T,innerTop-(target.y+T/2));centerY=(target.y+T/2+innerTop)/2;}}}
@@ -183,6 +183,10 @@ function addComponent(type){
   const W=+$('width').value*10,T=+$('thickness').value,innerW=W-2*T;
   const nearest=components.divider.map((v,i)=>({item:v,x:v.positionCm!==undefined?v.positionCm*10:-W/2+T+(innerW/(components.divider.length+1))*(i+1)+(v.offset||0)*10})).sort((a,b)=>Math.abs(a.x)-Math.abs(b.x))[0];
   item.spanMode='to-divider';item.targetId=nearest.item.id;
+  const sameTarget=components.shelf.filter(v=>v.spanMode==='to-divider'&&v.targetId===nearest.item.id);
+  const leftCount=sameTarget.filter(v=>(v.spanSide||(nearest.x>=0?'left':'right'))==='left').length;
+  const rightCount=sameTarget.length-leftCount;
+  item.spanSide=leftCount<=rightCount?'left':'right';
  }else if(type==='divider'&&$('dividerSpan').value==='to-shelf'){
   if(!components.shelf.length){alert('Agrega primero una repisa horizontal para que la división pueda llegar hasta ella.');nextComponentId--;return;}
   const H=+$('height').value*10,T=+$('thickness').value,innerH=H-2*T;
