@@ -21,7 +21,7 @@ scene.add(new THREE.HemisphereLight(0xe5f1e8,0x536052,2.1));
 const light=new THREE.DirectionalLight(0xffffff,2.5);light.position.set(3,6,4);light.castShadow=true;scene.add(light);
 const floor=new THREE.Mesh(new THREE.PlaneGeometry(30,30),new THREE.MeshStandardMaterial({color:'#25342b',roughness:.95}));floor.rotation.x=-Math.PI/2;floor.position.y=-.015;floor.receiveShadow=true;scene.add(floor);
 const grid=new THREE.GridHelper(12,24,'#526457','#34463a');grid.position.y=0;scene.add(grid);
-const cabinet=new THREE.Group();scene.add(cabinet);let parts=[];
+const cabinet=new THREE.Group();cabinet.scale.setScalar(0.001);scene.add(cabinet);let parts=[];
 const mat=(color,roughness=.72)=>new THREE.MeshStandardMaterial({color,roughness});
 function addPart(name,w,h,d,x,y,z,material){const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);mesh.position.set(x,y,z);mesh.castShadow=true;mesh.receiveShadow=true;cabinet.add(mesh);parts.push({name,w,h,d,mesh});}
 let components={shelf:0,divider:0,door:0,drawer:0},dragging=false,lastX=0,lastY=0,rotY=.55,rotX=.12,zoom=1;
