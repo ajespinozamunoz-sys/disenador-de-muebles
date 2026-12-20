@@ -10,7 +10,7 @@
 <h3>Estructura</h3><div class="field"><label>Espesor de tablero (mm)</label><select id="thickness"><option value="15">15 mm</option><option value="18" selected>18 mm</option></select></div><div class="field"><label>Material principal</label><select id="material"><option>Melamina</option><option>MDF</option><option>Terciado</option></select></div><div class="field"><label>Color</label><select id="color"><option value="#d8d0bd">Roble claro</option><option value="#eeeae0">Blanco</option><option value="#65594d">Nogal</option><option value="#343a37">Grafito</option></select></div><div class="field"><label>Espesor del fondo (mm)</label><select id="backThickness"><option value="3">3 mm</option><option value="5" selected>5 mm</option><option value="9">9 mm</option></select></div><label class="check"><input id="backOn" type="checkbox" checked> Fondo sobrepuesto por detrás</label>
 <hr class="divider"><div class="section-title"><h3>Agregar componentes</h3><span class="pill">Interior vacío</span></div><div class="btnrow"><button class="btn" id="addShelf">+ Repisa</button><button class="btn" id="addDivider">+ División</button><button class="btn" id="addDoor">+ Puerta</button><button class="btn" id="addDrawer">+ Cajón</button></div><div id="doorControls" style="margin-top:14px;padding:10px;border:1px solid var(--line);border-radius:10px;background:#141d19"><h3 style="margin:0 0 8px">Controles de apertura</h3><div id="openingSliders" class="note">Agrega una puerta o un cajón para habilitar los controles.</div></div><div style="margin-top:12px;padding:10px;border:1px solid var(--line);border-radius:10px;background:#141d19"><h3 style="margin:0 0 8px">Despiece visual · Explosión 3D</h3><label style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:5px"><span>Mueble armado</span><strong id="explodeValue">0%</strong></label><input id="explodeSlider" type="range" min="0" max="100" value="0" step="1" style="display:block;width:100%;height:28px;accent-color:#b8d8bd;cursor:pointer"><div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted)"><span>Armado</span><span>Despiece completo</span></div><p class="note">Separa visualmente las piezas para revisar cómo se compone el mueble. Las medidas se mantienen en el despiece técnico.</p></div><div id="componentList" class="note" style="margin-top:10px">Aún no has agregado componentes.</div><div id="drawerControls" class="note" style="display:none"></div><hr class="divider"><div class="btnrow"><button class="btn primary" id="saveBtn">Guardar diseño</button><button class="btn" id="resetBtn">Reiniciar</button></div><p class="note">Medidas ingresadas en centímetros y calculadas internamente en milímetros. Maqueta paramétrica inicial: verifica medidas y uniones antes de fabricar.</p></aside>
 <section class="viewport"><div class="viewport-title">Vista 3D · Arrastra para girar · Rueda para acercar</div><canvas id="scene"></canvas><div id="explodeFloating" style="position:absolute;right:16px;top:54px;z-index:5;width:min(270px,calc(100% - 32px));padding:12px;background:#101714ed;border:1px solid #769d80;border-radius:10px;box-shadow:0 8px 24px #0008"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><strong style="font-size:12px;color:#edf4ef">Despiece visual 3D</strong><strong id="explodeValueFloat" style="font-size:12px;color:#b8d8bd">0%</strong></div><input id="explodeSliderFloat" type="range" min="0" max="100" value="0" step="1" style="display:block;width:100%;height:28px;accent-color:#b8d8bd;cursor:pointer"><div style="display:flex;justify-content:space-between;color:#a8b8ae;font-size:10px"><span>Mueble armado</span><span>Explosionado</span></div></div><div class="viewhint">Clóset vacío · Estructura exterior + fondo posterior</div></section>
-<aside class="side right"><div><h2>Resumen del diseño</h2><div class="stat"><strong id="volume">160 × 220 × 55</strong><span>Dimensiones exteriores (cm)</span></div><div class="stat"><strong id="pieceCount">5</strong><span>Piezas estructurales iniciales</span></div><div class="stat"><strong id="boardArea">—</strong><span>Superficie neta aproximada (m²)</span></div></div><div><h3>Componentes</h3><div class="stat"><strong id="shelfCount">0</strong><span>Repisas</span></div><div class="stat"><strong id="dividerCount">0</strong><span>Divisiones verticales</span></div><div class="stat"><strong id="doorCount">0</strong><span>Puertas</span></div><div class="stat"><strong id="drawerCount">0</strong><span>Cajones</span></div></div><div><h3>Despiece técnico</h3><div class="stat"><strong id="edgeMeters">—</strong><span>Metros lineales de tapacanto estimados</span></div><div style="max-height:340px;overflow:auto"><table id="cutTable" style="width:100%;min-width:520px;border-collapse:collapse;font-size:11px"><thead><tr style="color:var(--muted);text-align:left"><th style="padding:7px 4px">Pieza</th><th style="padding:7px 4px">Ancho</th><th style="padding:7px 4px">Alto</th><th style="padding:7px 4px">Fondo</th><th style="padding:7px 4px">Esp.</th><th style="padding:7px 4px">Cant.</th><th style="padding:7px 4px">Cantos</th></tr></thead><tbody id="cutRows"></tbody></table></div><p class="note">Medidas en mm. Se indican dimensiones de corte preliminares, espesor y lados con tapacanto. Opción B: costados a altura completa; tapa y base entre costados; fondo sobrepuesto. Aún faltan holguras, tolerancias, perforaciones y mecanizados: no usar como plano definitivo de fabricación.</p></div><div><h3>Próximos cálculos</h3><p class="note">Despiece detallado, optimización de cortes, metros de tapacanto, planchas comerciales, herrajes, iluminación LED y presupuesto se incorporarán en próximas etapas.</p><button class="btn" id="exportBtn">Exportar resumen CSV</button></div></aside></main>
+<aside class="side right"><div><h2>Resumen del diseño</h2><div class="stat"><strong id="volume">160 × 220 × 55</strong><span>Dimensiones exteriores (cm)</span></div><div class="stat"><strong id="pieceCount">5</strong><span>Piezas estructurales iniciales</span></div><div class="stat"><strong id="boardArea">—</strong><span>Superficie neta aproximada (m²)</span></div></div><div><h3>Componentes</h3><div class="stat"><strong id="shelfCount">0</strong><span>Repisas</span></div><div class="stat"><strong id="dividerCount">0</strong><span>Divisiones verticales</span></div><div class="stat"><strong id="doorCount">0</strong><span>Puertas</span></div><div class="stat"><strong id="drawerCount">0</strong><span>Cajones</span></div></div><div><h3>Despiece técnico</h3><div class="stat"><strong id="edgeMeters">—</strong><span>Metros lineales de tapacanto estimados</span></div><div style="max-height:340px;overflow:auto"><table id="cutTable" style="width:100%;min-width:520px;border-collapse:collapse;font-size:11px"><thead><tr style="color:var(--muted);text-align:left"><th style="padding:7px 4px">Pieza</th><th style="padding:7px 4px">Medida A</th><th style="padding:7px 4px">Medida B</th><th style="padding:7px 4px">Esp.</th><th style="padding:7px 4px">Cant.</th><th style="padding:7px 4px">Cantos</th><th style="padding:7px 4px">Unión / montaje</th></tr></thead><tbody id="cutRows"></tbody></table></div><p class="note">Medidas en mm: Medida A × Medida B corresponden a las dos dimensiones de la cara de cada pieza; el espesor se informa por separado. Las piezas iguales se agrupan por cantidad. Las uniones son referencias preliminares: faltan holguras, tolerancias, perforaciones, herrajes y mecanizados. No usar todavía como plano definitivo de fabricación.</p></div><div><h3>Próximos cálculos</h3><p class="note">Despiece detallado, optimización de cortes, metros de tapacanto, planchas comerciales, herrajes, iluminación LED y presupuesto se incorporarán en próximas etapas.</p><button class="btn" id="exportBtn">Exportar resumen CSV</button></div></aside></main>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 const $=id=>document.getElementById(id),canvas=$('scene');
@@ -54,21 +54,63 @@ function applyExplosion(){
   p.mesh.position.copy(p.basePosition).add(v);
  });
 }
-function updateSummary(W,H,D){$('volume').textContent=(W/10)+' × '+(H/10)+' × '+(D/10);$('pieceCount').textContent=parts.length;const area=parts.reduce((s,p)=>s+(p.w*p.h)/1e6,0);$('boardArea').textContent=area.toFixed(2);$('shelfCount').textContent=components.shelf.length;$('dividerCount').textContent=components.divider.length;$('doorCount').textContent=components.door.length;$('drawerCount').textContent=components.drawer.length;
-const T=+$('thickness').value,B=+$('backThickness').value;
-const rows=parts.map(p=>{const n=p.name,drawerSide=n.startsWith('Lateral ')&&n.includes(' cajón'),drawerBack=n.startsWith('Trasera cajón'),drawerBottom=n.startsWith('Fondo cajón'),back=n.startsWith('Fondo sobrepuesto');let width=p.w,height=p.h,depth=p.d,thickness=T,edge='—',edgeMm=0;
-if(n.startsWith('Costado')){width=p.d;height=p.h;depth=T;thickness=T;edge='1 lado · frente';edgeMm=p.h;}
-else if(n==='Base'||n==='Tapa'||n.startsWith('Repisa')){width=p.w;height=p.d;depth=T;thickness=T;edge='1 lado · frente';edgeMm=p.w;}
-else if(n.startsWith('División')){width=p.d;height=p.h;depth=T;thickness=T;edge='1 lado · frente';edgeMm=p.h;}
-else if(back){width=p.w;height=p.h;depth=B;thickness=B;edge='Sin canto';}
-else if(n.startsWith('Puerta')||n.startsWith('Frente cajón')){width=p.w;height=p.h;depth=T;thickness=T;edge='4 lados';edgeMm=2*(p.w+p.h);}
-else if(drawerSide){width=p.d;height=p.h;depth=T;thickness=T;edge='1 lado · frente';edgeMm=p.h;}
-else if(drawerBack){width=p.w;height=p.h;depth=T;thickness=T;edge='Sin canto';}
-else if(drawerBottom){width=p.w;height=p.d;depth=p.h;thickness=p.h;edge='Sin canto';}
-return {name,width:Math.round(width),height:Math.round(height),depth:Math.round(depth),thickness:Math.round(thickness),edge,edgeMm};});
-$('cutRows').innerHTML=rows.map(p=>'<tr style="border-top:1px solid var(--line)"><td style="padding:7px 4px">'+p.name+'</td><td style="padding:7px 4px">'+p.width+'</td><td style="padding:7px 4px">'+p.height+'</td><td style="padding:7px 4px">'+p.depth+'</td><td style="padding:7px 4px">'+p.thickness+'</td><td style="padding:7px 4px">1</td><td style="padding:7px 4px">'+p.edge+'</td></tr>').join('');
-const edge=rows.reduce((s,p)=>s+p.edgeMm,0)/1000;$('edgeMeters').textContent=edge.toFixed(2)+' m';
-window.cutList=rows;window.edgeLength=edge;}
+function updateSummary(W,H,D){
+ $('volume').textContent=(W/10)+' × '+(H/10)+' × '+(D/10);
+ $('pieceCount').textContent=parts.length;
+ const area=parts.reduce((sum,p)=>sum+(p.w*p.h+p.w*p.d+p.h*p.d)*2/1e6,0)/2;
+ $('boardArea').textContent=area.toFixed(2);
+ $('shelfCount').textContent=components.shelf.length;
+ $('dividerCount').textContent=components.divider.length;
+ $('doorCount').textContent=components.door.length;
+ $('drawerCount').textContent=components.drawer.length;
+ const T=+$('thickness').value,B=+$('backThickness').value;
+ const raw=parts.map(p=>{
+  const n=p.name;let a=p.w,b=p.h,t=p.d,edge='Sin canto',edgeMm=0,family=n,join='Unión por definir';
+  if(n.startsWith('Costado')){
+   a=p.d;b=p.h;t=T;family='Costados';edge='1 canto frontal';edgeMm=p.h;
+   join='A tapa y base; fijación mecánica por definir';
+  }else if(n==='Base'||n==='Tapa'){
+   a=p.w;b=p.d;t=T;family=n==='Base'?'Base':'Tapa';edge='1 canto frontal';edgeMm=p.w;
+   join='Entre costados; fijación por definir';
+  }else if(n.startsWith('Repisa')){
+   a=p.w;b=p.d;t=T;family='Repisas';edge='1 canto frontal';edgeMm=p.w;
+   join='Sobre soportes o fijación a costados';
+  }else if(n.startsWith('División')){
+   a=p.d;b=p.h;t=T;family='Divisiones verticales';edge='1 canto frontal';edgeMm=p.h;
+   join='Fijación a tapa y base por definir';
+  }else if(n.startsWith('Fondo sobrepuesto')){
+   a=p.w;b=p.h;t=B;family='Fondo posterior';edge='Sin canto';
+   join='Sobrepuesto por detrás; fijación posterior por definir';
+  }else if(n.startsWith('Puerta')){
+   a=p.w;b=p.h;t=T;family='Puertas';edge='4 cantos';edgeMm=2*(p.w+p.h);
+   join='Bisagras; modelo y cantidad por definir';
+  }else if(n.startsWith('Frente cajón')){
+   a=p.w;b=p.h;t=T;family='Frentes de cajón';edge='4 cantos';edgeMm=2*(p.w+p.h);
+   join='Unión a caja de cajón por definir';
+  }else if(n.startsWith('Lateral izquierdo cajón')||n.startsWith('Lateral derecho cajón')){
+   a=p.d;b=p.h;t=p.w;family='Laterales de cajón';edge='1 canto frontal';edgeMm=p.h;
+   join='Unión a frente y trasera por definir';
+  }else if(n.startsWith('Trasera cajón')){
+   a=p.w;b=p.h;t=p.d;family='Traseras de cajón';
+   join='Entre laterales; fijación por definir';
+  }else if(n.startsWith('Fondo cajón')){
+   a=p.w;b=p.d;t=p.h;family='Fondos de cajón';
+   join='Encajado o fijado a caja; definir sistema';
+  }
+  return {name:family,a:Math.round(a),b:Math.round(b),thickness:Math.round(t),edge,edgeMm,join};
+ });
+ const grouped=new Map();
+ raw.forEach(p=>{
+  const key=[p.name,p.a,p.b,p.thickness,p.edge,p.join].join('|');
+  const item=grouped.get(key)||{...p,quantity:0};
+  item.quantity++;grouped.set(key,item);
+ });
+ const rows=[...grouped.values()];
+ $('cutRows').innerHTML=rows.map(p=>'<tr style="border-top:1px solid var(--line)"><td style="padding:7px 4px">'+p.name+'</td><td style="padding:7px 4px;white-space:nowrap">'+p.a+'</td><td style="padding:7px 4px;white-space:nowrap">'+p.b+'</td><td style="padding:7px 4px">'+p.thickness+'</td><td style="padding:7px 4px">'+p.quantity+'</td><td style="padding:7px 4px">'+p.edge+'</td><td style="padding:7px 4px;min-width:155px">'+p.join+'</td></tr>').join('');
+ const edge=raw.reduce((sum,p)=>sum+p.edgeMm,0)/1000;
+ $('edgeMeters').textContent=edge.toFixed(2)+' m';
+ window.cutList=rows;window.edgeLength=edge;
+}
 function resize(){const r=canvas.getBoundingClientRect();renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix();}
 function animate(){requestAnimationFrame(animate);const H=+$('height').value/100,W=+$('width').value/100,D=+$('depth').value/100;const max=Math.max(W,H,D,1);const distance=max*2.15/zoom;camera.position.set(Math.sin(rotY+.65)*distance,H*.55+max*.72/zoom,Math.cos(rotY+.65)*distance);camera.lookAt(0,H*.5,0);renderer.render(scene,camera);}
  ['explodeSlider','explodeSliderFloat'].forEach(id=>$(id).addEventListener('input',()=>{explosionAmount=+$(id).value;$('explodeSlider').value=explosionAmount;$('explodeSliderFloat').value=explosionAmount;$('explodeValue').textContent=explosionAmount+'%';$('explodeValueFloat').textContent=explosionAmount+'%';applyExplosion();}));
@@ -90,6 +132,6 @@ function renderComponentList(){
 ['width','height','depth','thickness','backThickness','color','backOn'].forEach(id=>$(id).addEventListener('input',()=>{record();build();}));function addComponent(type){components[type].push({id:nextComponentId++,offset:0,open:0});record();build();}$('addShelf').onclick=()=>addComponent('shelf');$('addDivider').onclick=()=>addComponent('divider');$('addDoor').onclick=()=>addComponent('door');$('addDrawer').onclick=()=>addComponent('drawer');$('undoBtn').onclick=()=>restore(-1);$('redoBtn').onclick=()=>restore(1);
 $('resetBtn').onclick=()=>{components={shelf:[],divider:[],door:[],drawer:[]};$('width').value=160;$('height').value=220;$('depth').value=55;$('thickness').value=18;$('backThickness').value=5;$('backOn').checked=true;record();build()};
 $('saveBtn').onclick=()=>{const data={name:$('projectName').value,dimensions:{width:+$('width').value,height:+$('height').value,depth:+$('depth').value},thickness:+$('thickness').value,backThickness:+$('backThickness').value,backOn:$('backOn').checked,material:$('material').value,color:$('color').value,components};localStorage.setItem('maderalab-project',JSON.stringify(data));$('saveState').textContent='● Guardado en este dispositivo';};
-$('exportBtn').onclick=()=>{const rows=[['Pieza','Ancho_mm','Alto_mm','Fondo_mm','Espesor_mm','Cantidad','Tapacanto'],...(window.cutList||[]).map(p=>[p.name,p.width,p.height,p.depth,p.thickness,1,p.edge]),[],['Tapacanto estimado_m',window.edgeLength?.toFixed(2)||'0']];const csv=rows.map(r=>r.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(';')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='despiece-inicial.csv';a.click();URL.revokeObjectURL(a.href);};
+$('exportBtn').onclick=()=>{const rows=[['Pieza','Medida_A_mm','Medida_B_mm','Espesor_mm','Cantidad','Tapacanto','Union_montaje'],...(window.cutList||[]).map(p=>[p.name,p.a,p.b,p.thickness,p.quantity,p.edge,p.join]),[],['Tapacanto estimado_m',window.edgeLength?.toFixed(2)||'0']];const csv=rows.map(r=>r.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(';')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='despiece-inicial.csv';a.click();URL.revokeObjectURL(a.href);};
 const saved=localStorage.getItem('maderalab-project');if(saved){try{const d=JSON.parse(saved);$('projectName').value=d.name||$('projectName').value;for(const [k,v] of Object.entries(d.dimensions||{}))if($(k))$(k).value=v;$('thickness').value=d.thickness||18;$('backThickness').value=d.backThickness||5;$('backOn').checked=d.backOn!==false;$('material').value=d.material||'Melamina';$('color').value=d.color||'#d8d0bd';components=d.components||components;if(!Array.isArray(components.shelf))components={shelf:Array.from({length:components.shelf||0},()=>({id:nextComponentId++,offset:0})),divider:Array.from({length:components.divider||0},()=>({id:nextComponentId++,offset:0})),door:Array.from({length:components.door||0},()=>({id:nextComponentId++,offset:0})),drawer:Array.from({length:components.drawer||0},()=>({id:nextComponentId++,offset:0}))};nextComponentId=Math.max(1,...Object.values(components).flat().map(x=>x.id+1));}catch{}}new ResizeObserver(resize).observe(canvas);resize();build();record();animate();
 </script></body></html>
