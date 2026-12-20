@@ -57,8 +57,6 @@ function applyExplosion(){
 function updateSummary(W,H,D){
  $('volume').textContent=(W/10)+' × '+(H/10)+' × '+(D/10);
  $('pieceCount').textContent=parts.length;
- const area=parts.reduce((sum,p)=>sum+(p.w*p.h+p.w*p.d+p.h*p.d)*2/1e6,0)/2;
- $('boardArea').textContent=area.toFixed(2);
  $('shelfCount').textContent=components.shelf.length;
  $('dividerCount').textContent=components.divider.length;
  $('doorCount').textContent=components.door.length;
@@ -99,6 +97,8 @@ function updateSummary(W,H,D){
   }
   return {name:family,a:Math.round(a),b:Math.round(b),thickness:Math.round(t),edge,edgeMm,join};
  });
+ const area=raw.reduce((sum,p)=>sum+p.a*p.b,0)/1e6;
+ $('boardArea').textContent=area.toFixed(2);
  const grouped=new Map();
  raw.forEach(p=>{
   const key=[p.name,p.a,p.b,p.thickness,p.edge,p.join].join('|');
