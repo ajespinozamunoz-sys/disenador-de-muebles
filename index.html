@@ -106,7 +106,7 @@ function updateSummary(W,H,D){
   item.quantity++;grouped.set(key,item);
  });
  const rows=[...grouped.values()];
- $('cutRows').innerHTML=rows.map(p=>'<tr style="border-top:1px solid var(--line)"><td style="padding:7px 4px">'+p.name+'</td><td style="padding:7px 4px;white-space:nowrap">'+p.a+'</td><td style="padding:7px 4px;white-space:nowrap">'+p.b+'</td><td style="padding:7px 4px">'+p.thickness+'</td><td style="padding:7px 4px">'+p.quantity+'</td><td style="padding:7px 4px">'+p.edge+'</td><td style="padding:7px 4px;min-width:155px">'+p.join+'</td></tr>').join('');
+ $('cutRows').innerHTML=rows.map(p=>'<tr style="border-top:1px solid var(--line)"><td style="padding:7px 4px">'+p.name+'</td><td style="padding:7px 4px;white-space:nowrap">'+p.a+'</td><td style="padding:7px 4px;white-space:nowrap">'+p.b+'</td><td style="padding:7px 4px">'+p.thickness+'</td><td style="padding:7px 4px">'+p.material+'</td><td style="padding:7px 4px">'+p.quantity+'</td><td style="padding:7px 4px">'+p.edge+'</td><td style="padding:7px 4px;min-width:155px">'+p.join+'</td></tr>').join('');
  const edge=raw.reduce((sum,p)=>sum+p.edgeMm,0)/1000;
  $('edgeMeters').textContent=edge.toFixed(2)+' m';
  window.cutList=rows;window.edgeLength=edge;
