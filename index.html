@@ -181,12 +181,12 @@ function addComponent(type){
  if(type==='shelf'&&$('shelfSpan').value==='to-divider'){
   if(!components.divider.length){alert('Agrega primero una división vertical para que la repisa pueda llegar hasta ella.');nextComponentId--;return;}
   const W=+$('width').value*10,T=+$('thickness').value,innerW=W-2*T;
-  const nearest=components.divider.map((v,i)=>({item:v,x:-W/2+T+(innerW/(components.divider.length+1))*(i+1)+(v.offset||0)*10})).sort((a,b)=>Math.abs(a.x)-Math.abs(b.x))[0];
+  const nearest=components.divider.map((v,i)=>({item:v,x:v.positionCm!==undefined?v.positionCm*10:-W/2+T+(innerW/(components.divider.length+1))*(i+1)+(v.offset||0)*10})).sort((a,b)=>Math.abs(a.x)-Math.abs(b.x))[0];
   item.spanMode='to-divider';item.targetId=nearest.item.id;
  }else if(type==='divider'&&$('dividerSpan').value==='to-shelf'){
   if(!components.shelf.length){alert('Agrega primero una repisa horizontal para que la división pueda llegar hasta ella.');nextComponentId--;return;}
   const H=+$('height').value*10,T=+$('thickness').value,innerH=H-2*T;
-  const nearest=components.shelf.map((v,i)=>({item:v,y:T+(innerH/(components.shelf.length+1))*(i+1)+(v.offset||0)*10})).sort((a,b)=>Math.abs(a.y-H/2)-Math.abs(b.y-H/2))[0];
+  const nearest=components.shelf.map((v,i)=>({item:v,y:v.positionCm!==undefined?v.positionCm*10:T+(innerH/(components.shelf.length+1))*(i+1)+(v.offset||0)*10})).sort((a,b)=>Math.abs(a.y-H/2)-Math.abs(b.y-H/2))[0];
   item.spanMode='to-shelf';item.targetId=nearest.item.id;
  }else item.spanMode='full';
  components[type].push(item);selectedComponentId=item.id;record();build();
