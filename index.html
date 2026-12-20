@@ -16,7 +16,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
 const $=id=>document.getElementById(id),canvas=$('scene');
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;
 const scene=new THREE.Scene();scene.background=new THREE.Color('#18231d');
-const camera=new THREE.PerspectiveCamera(38,1,.1,100);
+const camera=new THREE.PerspectiveCamera(38,1,.01,200);
 scene.add(new THREE.HemisphereLight(0xe5f1e8,0x536052,2.1));
 const light=new THREE.DirectionalLight(0xffffff,2.5);light.position.set(3,6,4);light.castShadow=true;scene.add(light);
 const floor=new THREE.Mesh(new THREE.PlaneGeometry(30,30),new THREE.MeshStandardMaterial({color:'#25342b',roughness:.95}));floor.rotation.x=-Math.PI/2;floor.position.y=-.015;floor.receiveShadow=true;scene.add(floor);
@@ -42,7 +42,7 @@ $('cutRows').innerHTML=rows.map(p=>'<tr style="border-top:1px solid var(--line)"
 const edge=rows.reduce((s,p)=>s+p.edge,0)/1000;$('edgeMeters').textContent=edge.toFixed(2)+' m';
 window.cutList=rows;window.edgeLength=edge;}
 function resize(){const r=canvas.getBoundingClientRect();renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix();}
-function animate(){requestAnimationFrame(animate);const H=+$('height').value/100;const max=Math.max(+$('width').value/100,H,+$('depth').value/100,1.5);camera.position.set(Math.sin(rotY+.65)*max*2.7/zoom,max*1.7/zoom,Math.cos(rotY+.65)*max*2.7/zoom);camera.lookAt(0,H*.48,0);renderer.render(scene,camera);}
+function animate(){requestAnimationFrame(animate);const H=+$('height').value/100,W=+$('width').value/100,D=+$('depth').value/100;const max=Math.max(W,H,D,1);const distance=max*2.15/zoom;camera.position.set(Math.sin(rotY+.65)*distance,H*.55+max*.72/zoom,Math.cos(rotY+.65)*distance);camera.lookAt(0,H*.5,0);renderer.render(scene,camera);}
 canvas.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{if(!dragging)return;rotY+=(e.clientX-lastX)*.009;rotX=Math.max(-.35,Math.min(.55,rotX+(e.clientY-lastY)*.005));lastX=e.clientX;lastY=e.clientY});canvas.addEventListener('pointerup',()=>dragging=false);canvas.addEventListener('wheel',e=>{zoom=Math.max(.55,Math.min(1.8,zoom+(e.deltaY>0?-.08:.08)))},{passive:true});
 ['width','height','depth','thickness','backThickness','color','backOn'].forEach(id=>$(id).addEventListener('input',build));
 $('addShelf').onclick=()=>{components.shelf++;build()};$('addDivider').onclick=()=>{components.divider++;build()};$('addDoor').onclick=()=>{components.door++;build()};$('addDrawer').onclick=()=>{components.drawer++;build()};
